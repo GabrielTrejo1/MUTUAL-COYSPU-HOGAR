@@ -6,7 +6,7 @@
 interface Props {
   eyebrow?: string;
   title?: string;
-  text?: string;
+  paragraphs?: string[];
   points?: string[];
   videoEmbedUrl?: string;
   videoCaption?: string;
@@ -15,12 +15,13 @@ interface Props {
 const {
   eyebrow = "Sobre nosotros",
   title = "Una mutual cerca de tu hogar",
-  text = "Conocé quiénes somos y cómo te acompañamos en cada compra. Texto institucional de ejemplo: reemplazar por la presentación real de la mutual.",
-  points = [
-    "Respaldo y cercanía de la mutual",
-    "Financiación pensada para socios",
-    "Atención personalizada antes y después de comprar",
+  paragraphs = [
+    "En <strong>Mutual Coyspu Hogar</strong> trabajamos para que puedas encontrar todo lo que necesitás para tu hogar, con el respaldo de una institución con trayectoria y el compromiso de brindar una atención cercana y personalizada.",
+    "Contamos con una amplia variedad de <strong>marcas y productos</strong> para renovar, equipar y disfrutar tu hogar, siempre buscando <strong>alternativas de financiación que se adapten a tus posibilidades</strong>.",
+    "<strong>En Mutual Coyspu Hogar todos pueden comprar utilizando el medio de pago que prefieran.</strong> Y si buscás la mejor financiación, <strong>con Tarjeta Coyspu accedés a una de las opciones más convenientes del mercado.</strong> ¿Todavía no la tenés? <strong>Te la tramitamos en el acto</strong>, de manera simple y rápida.",
+    "<strong>Trayectoria, respaldo, financiación y atención personalizada para que hacer realidad tus proyectos sea más fácil.</strong>",
   ],
+  points = [],
   videoEmbedUrl = "https://www.youtube.com/embed/gkKLWZwL5F0?si=AUcMCtMhlW8Fpr1f",
   videoCaption = "Video institucional — Mutual Coyspu Hogar",
 } = Astro.props;
@@ -28,20 +29,29 @@ const {
 
 <section class="section section--sand" id="nosotros" aria-labelledby="nosotros-title">
   <div class="container about">
-    <div>
+    <div class="about__copy">
       <span class="eyebrow eyebrow--dark">{eyebrow}</span>
       <h2 id="nosotros-title">{title}</h2>
-      <p>{text}</p>
-      <ul class="about__points">
-        {points.map((p) => (
-          <li>
-            <span class="tick">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-            </span>
-            {p}
-          </li>
-        ))}
-      </ul>
+
+      {paragraphs.map((html, i) => (
+        <p
+          class={i === paragraphs.length - 1 ? "about__closing" : undefined}
+          set:html={html}
+        />
+      ))}
+
+      {points.length > 0 && (
+        <ul class="about__points">
+          {points.map((p) => (
+            <li>
+              <span class="tick">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              </span>
+              {p}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
 
     <figure class="video-ph" data-embed={videoEmbedUrl}>
@@ -52,6 +62,21 @@ const {
     </figure>
   </div>
 </section>
+
+<style>
+  .about__copy strong {
+    color: var(--c-ink-strong);
+    font-weight: 600;
+  }
+
+  .about__closing {
+    margin-top: var(--space-3);
+    margin-bottom: 0;
+    font-family: var(--font-heading);
+    color: var(--c-ink-strong);
+    line-height: 1.45;
+  }
+</style>
 
 <script>
   const figure = document.querySelector<HTMLElement>(".video-ph");

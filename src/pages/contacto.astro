@@ -54,7 +54,7 @@ const social = [
           </article>
 
           <article class="ccard">
-            <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Escribinos o llamanos</h2>
+            <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Contactanos</h2>
             <ul class="clist">
               {hasWa && (
                 <li>
@@ -64,12 +64,6 @@ const social = [
                   </a>
                 </li>
               )}
-              <li>
-                <a href={`tel:${CONTACT.phone.tel}`}>
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-                  <span><strong>{CONTACT.phone.label}</strong><small>Llamar</small></span>
-                </a>
-              </li>
               <li>
                 <a href={`mailto:${CONTACT.email}`}>
                   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
