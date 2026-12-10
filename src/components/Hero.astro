@@ -6,7 +6,6 @@
 
    Foto del bloque de presentación: guardala como  public/img/hero-local.jpg  (o pasá otra ruta con
    la prop `image`). Si el archivo no existe, el bloque queda con un color liso. */
-   import { existsSync } from "node:fs";
 import "../styles/hero.css";
 import CardCta from "./CardCta.astro";
 import PromoCard from "./PromoCard.astro";
@@ -17,9 +16,6 @@ interface Props {
   image?: string;
 }
 const { image = "/img/hero-local.jpg" } = Astro.props;
-
-// Solo se usa la foto si el archivo existe en /public (así no hay un 404 mientras no la cargues)
-const photo = existsSync(`public${image}`) ? image : undefined;
 
 const [card, promos] = await Promise.all([getCardOffer(), getHeroPromotions()]);
 
@@ -52,13 +48,13 @@ const perks = [
   <span class="hero__blob hero__blob--b" aria-hidden="true"></span>
 
   <div class="container hero__grid">
-    <div class="hero__pane" style={photo ? `--pane-image: url('${photo}')` : undefined}>
+    <div class="hero__pane" style={image ? `--pane-image: url('${image}')` : undefined}>
       <div class="hero__content">
         <div>
           <span class="eyebrow">Catálogo 2026</span>
           <h1 id="hero-title">Todo lo que tu hogar <em>necesita</em>, en un solo lugar.</h1>
           <p>
-            Electrodomésticos, muebles y artículos para cada ambiente, con la financiación más conveniente o con la finanacación que se adapta a vos.
+            Electrodomésticos, muebles y artículos para cada ambiente, con la financiación más conveniente o con la financiación que se adapta a vos.
           </p>
         </div>
         <div class="hero__actions">
